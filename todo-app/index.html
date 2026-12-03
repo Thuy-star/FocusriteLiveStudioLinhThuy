@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Daylist — To-do list</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="page-title">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daylist home"><span class="brand-mark" aria-hidden="true">✓</span> daylist</a>
+      <span class="storage-note"><span class="status-dot" aria-hidden="true"></span> Saved on this device</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow" id="today-label"></p>
+      <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
+      <p class="subtitle">A little progress adds up. What would you like to do?</p>
+    </section>
+
+    <section class="todo-card" aria-label="Your to-do list">
+      <form class="add-form" id="todo-form">
+        <label class="visually-hidden" for="todo-input">Add a task</label>
+        <input id="todo-input" name="task" type="text" maxlength="200" placeholder="e.g. Plan the week ahead" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">To do</button>
+          <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button" hidden>Clear completed</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <p class="empty-title">Nothing on the list</p>
+        <p class="empty-copy">Add a task above and get your momentum going.</p>
+      </div>
+
+      <footer class="list-footer">
+        <span id="remaining-count">0 tasks left</span>
+        <span class="keyboard-hint">Press <kbd>Enter</kbd> to add</span>
+      </footer>
+    </section>
+    <p class="privacy-note">Your tasks stay in this browser using local storage. They are not uploaded anywhere.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
